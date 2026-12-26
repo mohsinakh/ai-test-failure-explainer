@@ -115,7 +115,7 @@ ai-usage-log.md           which AI tools were used to build this, and for what
 
 ## Known limits
 
-- The GitHub Actions run is always red. It includes the two demo failures, and there is no Ollama on the runner. Adding `-m "not demo_failure"` to the workflow would fix the first part.
+- GitHub Actions skips the two demo failures and has no Ollama, so a failure there gets a note instead of an explanation.
 - DummyJSON does not store changes, so the create, update and delete tests check the response only.
 - DummyJSON has no enforced rate limit, so that test checks for safe behaviour under a burst, not for a real 429 response.
 - Each failure is sent to the model separately, so a run with many failures will be slow.
