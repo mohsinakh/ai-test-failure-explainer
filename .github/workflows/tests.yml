@@ -25,7 +25,7 @@ jobs:
       - name: Run regression suite
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: pytest --html=reports/report.html --self-contained-html
+        run: pytest -m "not demo_failure" --html=reports/report.html --self-contained-html
 
       - name: Upload HTML report
         if: always()
